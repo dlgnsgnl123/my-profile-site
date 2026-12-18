@@ -1,0 +1,140 @@
+:root {
+  --accent: #0c4a6e;
+  --line: #e2e8f0;
+  --muted: #475569;
+
+  /* 해도 색상 */
+  --shallow-1: #e3f1f9;
+  --shallow-2: #bfdff0;
+  --land: #f1e0ae;
+  --coast: #6b5b2e;
+  --contour: #8dbbd3;
+  --sounding: #54788c;
+  --route: #b0217f;
+  --vessel: #0c4a6e;
+  --grid: #0c4a6e12;
+}
+
+.dark {
+  --accent: #7dd3fc;
+  --line: #334155;
+  --muted: #cbd5e1;
+  --shallow-1: #13283f;
+  --shallow-2: #183a55;
+  --land: #4b4530;
+  --coast: #a3966a;
+  --contour: #2f5f7e;
+  --sounding: #7fa3b8;
+  --route: #f472b6;
+  --vessel: #7dd3fc;
+  --grid: #7dd3fc12;
+  color-scheme: dark;
+}
+
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 첫 화면: 전자해도 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 17rem;
+}
+
+@media (min-width: 1024px) {
+  .chart {
+    position: absolute;
+    inset: 0 0 0 auto;
+    overflow: visible; /* 항로가 첫 화면 아래 끝까지 이어지게 */
+    width: 60%;
+    height: 100%;
+  }
+}
+
+.contour { fill: none; stroke: var(--contour); stroke-linejoin: round; }
+.shallow-1 { fill: none; stroke: var(--shallow-1); stroke-linejoin: round; }
+.shallow-2 { fill: none; stroke: var(--shallow-2); stroke-linejoin: round; }
+.coast { fill: var(--land); stroke: var(--coast); stroke-width: 1.5; }
+.soundings { fill: var(--sounding); font-size: 13px; }
+.route { fill: none; stroke: var(--route); stroke-width: 2; stroke-dasharray: 9 6; }
+.waypoints { fill: none; stroke: var(--route); stroke-width: 2; }
+.vessel { fill: none; stroke: var(--vessel); stroke-width: 1.75; stroke-linejoin: round; }
+.own-ship circle { fill: none; stroke: var(--route); stroke-width: 1.5; }
+.own-ship path { fill: var(--route); }
+
+/* 섹션: 넓은 화면에서는 제목을 왼쪽, 내용을 오른쪽에 배치 */
+.section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 4rem;
+}
+
+.section-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .section {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .section-title {
+    margin-bottom: 0;
+  }
+}
+
+/* 메뉴 링크 */
+.nav-link {
+  padding: 0.625rem 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent);
+}
+
+.nav-link.active {
+  font-weight: 700;
+}
+
+/* 첫 화면 아래에 이미 구분선이 있으므로 생략 */
+#about {
+  border-top: 0;
+}
+
+/* 스크롤 등장 효과 */
+@media (prefers-reduced-motion: no-preference) {
+  .js .section {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .js .section.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
